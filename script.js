@@ -9,9 +9,11 @@ const CHECKOUT_URL = "https://pay.kiwify.com.br/tNOBUiH";
 // Vídeo da página. Aceita link do YouTube (watch, youtu.be ou shorts),
 // do Vimeo ou caminho de um arquivo .mp4 (ex.: "assets/video.mp4").
 // Deixe vazio ("") para mostrar a prévia com a capa do kit.
-const VIDEO_SRC = "";
+const VIDEO_SRC = "./assets/video-apresentacao.mp4";
 // Use true se o vídeo for vertical (9:16), como um Reels/Shorts.
-const VIDEO_VERTICAL = false;
+const VIDEO_VERTICAL = true;
+// Imagem mostrada antes do play (capa do player) e como poster do <video>.
+const VIDEO_POSTER = "./assets/video-apresentacao-poster.webp";
 /* ===================================================================== */
 
 (function () {
@@ -37,6 +39,22 @@ const VIDEO_VERTICAL = false;
   function vimeoId(url) {
     var m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     return m ? m[1] : null;
+  }
+
+  // Formato do player já na carga da página (antes do play), para a capa não "pular" de 4:3 para 9:16.
+  if (player && VIDEO_SRC && VIDEO_VERTICAL) player.classList.add("player--vertical");
+
+  // Capa do player: quando há vídeo, usa um quadro do próprio vídeo (vertical) em vez da capa 4:3 do kit.
+  if (player && VIDEO_SRC && VIDEO_POSTER && poster) {
+    var posterImg = poster.querySelector("img");
+    var posterSource = poster.querySelector("source");
+    if (posterSource) posterSource.remove();
+    if (posterImg) {
+      posterImg.src = VIDEO_POSTER;
+      posterImg.width = 720;
+      posterImg.height = 1280;
+      posterImg.alt = "Capa do vídeo de apresentação do kit Agenda Cheia, Lucro Certo";
+    }
   }
 
   function loadVideo() {
@@ -68,6 +86,10 @@ const VIDEO_VERTICAL = false;
       el.autoplay = true;
       el.playsInline = true;
       el.setAttribute("playsinline", "");
+      el.setAttribute("webkit-playsinline", "");
+      el.preload = "metadata";
+      if (VIDEO_POSTER) el.poster = VIDEO_POSTER;
+      el.setAttribute("aria-label", "Vídeo de apresentação do kit Agenda Cheia, Lucro Certo");
     }
     if (poster) poster.remove();
     player.appendChild(el);

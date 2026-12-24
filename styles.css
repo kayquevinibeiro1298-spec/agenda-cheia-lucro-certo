@@ -91,7 +91,9 @@ a{color:inherit}
 .player__poster picture{grid-area:1/1}
 .player__tag{position:absolute;z-index:2;left:14px;bottom:14px;font-family:var(--font-head);font-weight:600;font-size:.8rem;background:rgba(255,255,255,.94);color:var(--plum);padding:7px 12px;border-radius:999px}
 .player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
-.player--vertical{aspect-ratio:9/16;max-width:380px;margin-inline:auto}
+.player--vertical{aspect-ratio:9/16;width:100%;max-width:min(380px,calc((100vh - 150px) * 9 / 16));margin-inline:auto}
+.player--vertical .player__play{width:76px;height:76px}
+.player--vertical video{object-fit:contain;background:#1a0818}
 .player__notice{position:absolute;z-index:3;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);color:var(--plum);font-size:.85rem;padding:10px 12px;border-radius:12px;text-align:center}
 @keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 @media (prefers-reduced-motion:reduce){.player__play::before{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
