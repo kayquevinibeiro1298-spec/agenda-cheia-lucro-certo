@@ -4,7 +4,7 @@
    CONFIGURAÇÃO — troque só estas duas linhas quando tiver os links
    ===================================================================== */
 // Link do checkout da Kiwify. Substitua SEU-CHECKOUT-AQUI pelo código real.
-const CHECKOUT_URL = "https://pay.kiwify.com.br/SEU-CHECKOUT-AQUI";
+const CHECKOUT_URL = "https://pay.kiwify.com.br/tNOBUiH";
 
 // Vídeo da página. Aceita link do YouTube (watch, youtu.be ou shorts),
 // do Vimeo ou caminho de um arquivo .mp4 (ex.: "assets/video.mp4").
