@@ -16,8 +16,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=f.fbq;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1471988011305849');
+fbq('track', 'PageView');
+
+(function () {
+  function trackCheckout(event) {
+    try {
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      var target = event.target;
+      if (target && target.nodeType !== 1) target = target.parentElement;
+      var link = target && target.closest ? target.closest('a[href]') : null;
+      if (!link || typeof window.fbq !== 'function') return;
+      var url = new URL(link.href, window.location.href);
+      if (url.hostname === 'pay.kiwify.com.br') {
+        window.fbq('track', 'InitiateCheckout', { content_name: 'Agenda Cheia, Lucro Certo', currency: 'BRL', value: 97.00 });
+      }
+    } catch (err) {}
+  }
+  document.addEventListener('click', trackCheckout, { capture: true, passive: true });
+  document.addEventListener('auxclick', trackCheckout, { capture: true, passive: true });
+})();
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1471988011305849&ev=PageView&noscript=1"/></noscript>
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
